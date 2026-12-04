@@ -12,7 +12,9 @@
   ],
   "main": "./src/extension.js",
   "activationEvents": [],
-  "extensionKind": ["workspace"],
+  "extensionKind": [
+    "workspace"
+  ],
   "contributes": {
     "commands": [
       {
@@ -91,11 +93,23 @@
           "description": "Selected cloud workspace task on the enrolled Linux worker. Set in User or Remote Settings.",
           "scope": "machine",
           "properties": {
-            "executable": { "type": "string", "description": "Absolute installed headless Visor executable path." },
-            "device_id": { "type": "string" },
-            "worker_generation": { "type": "integer", "minimum": 1 },
-            "task_id": { "type": "string" },
-            "lease_id": { "type": "string" }
+            "executable": {
+              "type": "string",
+              "description": "Absolute installed headless Visor executable path."
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "worker_generation": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "lease_id": {
+              "type": "string"
+            }
           }
         },
         "hypermesh.companionExecutable": {
@@ -125,6 +139,11 @@
     "untrustedWorkspaces": {
       "supported": "limited",
       "description": "Visor terminal tasks require a trusted local, WSL, or Remote SSH workspace. Workspace lint requires a trusted local workspace."
+    }
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.8"
     }
   }
 }
