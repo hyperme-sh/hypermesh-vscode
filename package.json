@@ -132,7 +132,7 @@
   },
   "private": true,
   "devDependencies": {
-    "@vscode/vsce": "4.1.0"
+    "@vscode/vsce": "4.1.1"
   },
   "license": "Apache-2.0",
   "capabilities": {
