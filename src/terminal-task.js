@@ -249,9 +249,11 @@ function attach(vscode, scope, id, cursor, request, current, grant) {
   terminal.show();
 }
 
-function install(vscode, context, call = exchange, runtime = {
-  platform: process.platform, distro: process.env.WSL_DISTRO_NAME,
-}) {
+function currentRuntime() {
+  return { platform: process.platform, distro: process.env.WSL_DISTRO_NAME };
+}
+
+function install(vscode, context, call = exchange, runtime = currentRuntime()) {
   function activeDistro() {
     const name = runtime.distro;
     if (typeof name !== 'string' || name.length === 0 || Buffer.byteLength(name) > 1024 ||

@@ -36,13 +36,13 @@
       "source": "products/hypermesh-vscode/src/smoke.js",
       "destination": "src/smoke.js",
       "sha256": "f3b2f775774c49ddebf637881c063c9e56bb99e53c5dec95e6cee32912a0a7d0",
-      "unchanged": true
+      "unchanged": false
     },
     {
       "source": "products/hypermesh-vscode/src/smoke.test.js",
       "destination": "src/smoke.test.js",
       "sha256": "6af88ce8c88cd88daa841a35d3a23552bd5979522d65e258396f756b692aef8c",
-      "unchanged": true
+      "unchanged": false
     }
   ],
   "added_runtime_sources": [
