@@ -10,7 +10,10 @@ const MESSAGE = "Reply with the single word ready.";
 const SECRET_KEY = "hypermesh.key";
 
 function completionsUrl(apiBase) {
-  const root = String(apiBase || "").trim().replace(/\/+$/, "");
+  const base = String(apiBase || "").trim();
+  let end = base.length;
+  while (end > 0 && base[end - 1] === "/") end--;
+  const root = base.slice(0, end);
   if (!root) {
     throw new Error("API base is required");
   }

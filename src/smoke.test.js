@@ -25,7 +25,7 @@ test("completions URL is the chat host, not the control-plane stub", () => {
     "https://chat.test.hyperme.sh/v1/chat/completions"
   );
   assert.equal(
-    completionsUrl("https://chat.test.hyperme.sh/v1"),
+    completionsUrl("https://chat.test.hyperme.sh/v1" + "/".repeat(8192)),
     "https://chat.test.hyperme.sh/v1/chat/completions"
   );
   assert.throws(
