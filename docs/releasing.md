@@ -2,7 +2,7 @@
 
 ## Version
 
-`package.json` declares the package version. [CI](../.github/workflows/version-policy.yml) checks for a `0.MINOR.PATCH` version below `0.24.0` directly in the manifest.
+`package.json` declares the package version. [CI](../.github/workflows/version-policy.yml) checks for a `MAJOR.MINOR.PATCH` version directly in the manifest.
 
 `package.json` sets `"private": true`, so `npm publish` refuses the tree. The installable artifact is the VSIX.
 
