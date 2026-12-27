@@ -2,9 +2,7 @@
 
 ## Version
 
-`package.json` version is `0.1.0`. `.github/version-policy.json` records the same version under `versions["package.json"]`. [`.github/workflows/version-policy.yml`](../.github/workflows/version-policy.yml) runs `python3 scripts/check-version-policy.py` on pull requests, pushes to `main`, any tag, and `workflow_dispatch`. The script fails when the `version` field in `package.json` differs from that policy entry, and when the version is not a `0.MINOR.PATCH` value below `0.24.0`.
-
-The policy file also lists versions of other Hypermesh packages under `owned_dependency_versions`. This repository has no `uv.lock`, so those entries are unused by the check here. They record the versions this package was imported alongside.
+`package.json` declares the package version. [CI](../.github/workflows/version-policy.yml) checks for a `MAJOR.MINOR.PATCH` version directly in the manifest.
 
 `package.json` sets `"private": true`, so `npm publish` refuses the tree. The installable artifact is the VSIX.
 
@@ -37,6 +35,6 @@ The extension id is `fyberlabs.hypermesh-vscode`.
 
 While the GitHub repository is private, the job selects a self-hosted Linux x64 runner. When the repository is public, it selects `ubuntu-24.04`. The workflow does not read a Marketplace token, a publisher secret, or any other credential.
 
-[`.github/workflows/version-policy.yml`](../.github/workflows/version-policy.yml) uses the same runner selection and the same read-only `contents` permission. Its only step is the version check.
+[`.github/workflows/version-policy.yml`](../.github/workflows/version-policy.yml) uses the same runner selection and the same read-only `contents` permission. It checks the manifest and runs version regression tests.
 
 Both workflows upload their results (the VSIX, or the version-check log) and stop. A tag, a GitHub Release, and a Marketplace publication are separate from these workflows. The `tested-vsix` artifact on a successful run is the qualified build for that commit.

@@ -101,7 +101,7 @@ npm run check
 
 ## Release and versioning
 
-The package version is **0.1.0**, recorded in `package.json` and `.github/version-policy.json`. Continuous integration builds `dist/hypermesh-vscode.vsix` and keeps it as the Actions artifact `tested-vsix` for 30 days. Packaging, the version check, and publication are described in [docs/releasing.md](docs/releasing.md).
+The package version is **0.1.0**, recorded in `package.json`. Continuous integration builds `dist/hypermesh-vscode.vsix` and keeps it as the Actions artifact `tested-vsix` for 30 days. Packaging, the version check, and publication are described in [docs/releasing.md](docs/releasing.md).
 
 ## License
 
